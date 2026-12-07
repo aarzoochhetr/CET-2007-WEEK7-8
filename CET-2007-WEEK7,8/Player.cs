@@ -4,20 +4,22 @@ using System;
 public class Player : IComparable<Player>
 {
     public int Id { get; set; }
-    public string Name { get; set; }
-    public int Score { get; set; }
-    public int Level { get; set; }
+    public string Username { get; set; }
+    public int HighScore { get; set; }
+    public double HoursPlayed { get; set; }
+    public int GamesPlayed { get; set; }
 
     public Player()
     {
     }
 
-    public Player(int id, string name, int score, int level)
+    public Player(int id, string username)
     {
         Id = id;
-        Name = name;
-        Score = score;
-        Level = level;
+        Username = username;
+        HighScore = 0;
+        HoursPlayed = 0;
+        GamesPlayed = 0;
     }
 
     // Highest score comes first
@@ -26,11 +28,11 @@ public class Player : IComparable<Player>
         if (other == null)
             return -1;
 
-        return other.Score.CompareTo(this.Score);
+        return other.HighScore.CompareTo(this.HighScore);
     }
 
     public override string ToString()
     {
-        return $"{Id,-6}{Name,-10}{Score,7}{Level,7}";
+        return $"{Id,-6}{Username,-12}{HighScore,10}{HoursPlayed,10:F1}{GamesPlayed,8}";
     }
 }
